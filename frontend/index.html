@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard - Módulo 4</title>
+
+  <!-- Tailwind via CDN (sufficient for the test) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold">Fintech DB Dashboard</h1>
+      <nav class="flex gap-3">
+        <button id="tab-customers" class="px-3 py-2 rounded bg-blue-600 text-white">Clientes</button>
+        <button id="tab-reports" class="px-3 py-2 rounded bg-gray-200 hover:bg-gray-300">Reportes</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8">
+
+    <!-- ALERTS -->
+    <div id="alert" class="hidden mb-4 p-3 rounded"></div>
+
+    <!-- ====== Customers Section (CRUD) ====== -->
+    <section id="view-customers" class="bg-white p-6 rounded shadow">
+      <h2 class="text-2xl font-bold mb-4">Gestión de Clientes</h2>
+
+      <!-- Form -->
+      <form id="customerForm" class="mb-6 flex gap-4 flex-wrap">
+        <input type="text" id="name" placeholder="Nombre completo" class="border p-2 flex-1 min-w-[250px]" required />
+        <input type="email" id="email" placeholder="Email" class="border p-2 flex-1 min-w-[250px]" required />
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Guardar</button>
+      </form>
+
+      <!-- Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full border">
+          <thead>
+            <tr class="bg-gray-200">
+              <th class="p-2 border text-left">ID</th>
+              <th class="p-2 border text-left">Nombre</th>
+              <th class="p-2 border text-left">Email</th>
+              <th class="p-2 border text-left">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="customersTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====== Reports Section (optional) ====== -->
+    <section id="view-reports" class="bg-white p-6 rounded shadow hidden">
+      <h2 class="text-2xl font-bold mb-6">Reportes</h2>
+
+      <!-- A) Total paid by customer -->
+      <div class="mb-8">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-semibold">Total pagado por cliente</h3>
+          <button id="btn-total-paid" class="bg-slate-800 text-white px-3 py-2 rounded">Consultar</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border text-sm">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="p-2 border text-left">Customer ID</th>
+                <th class="p-2 border text-left">Nombre</th>
+                <th class="p-2 border text-left">Total Pagado</th>
+              </tr>
+            </thead>
+            <tbody id="table-total-paid"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- B) Pending invoices -->
+      <div class="mb-8">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-lg font-semibold">Facturas pendientes</h3>
+          <button id="btn-pending-invoices" class="bg-slate-800 text-white px-3 py-2 rounded">Consultar</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border text-sm">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="p-2 border text-left">Invoice ID</th>
+                <th class="p-2 border text-left">Invoice #</th>
+                <th class="p-2 border text-left">Cliente</th>
+                <th class="p-2 border text-left">Monto</th>
+                <th class="p-2 border text-left">Pagado</th>
+                <th class="p-2 border text-left">Pendiente</th>
+              </tr>
+            </thead>
+            <tbody id="table-pending-invoices"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- C) Transactions by platform -->
+      <div class="mb-2">
+        <h3 class="text-lg font-semibold mb-2">Transacciones por plataforma</h3>
+        <div class="flex gap-2 items-center mb-3">
+          <input type="text" id="platformName" placeholder="Nequi o Daviplata" class="border p-2 min-w-[220px]" />
+          <button id="btn-by-platform" class="bg-slate-800 text-white px-3 py-2 rounded">Consultar</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full border text-sm">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="p-2 border text-left">Plataforma</th>
+                <th class="p-2 border text-left">Transacción</th>
+                <th class="p-2 border text-left">Fecha</th>
+                <th class="p-2 border text-left">Monto</th>
+                <th class="p-2 border text-left">Pagado</th>
+                <th class="p-2 border text-left">Cliente</th>
+                <th class="p-2 border text-left">Factura</th>
+              </tr>
+            </thead>
+            <tbody id="table-by-platform"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- JS -->
+  <script src="./js/ui.js"></script>
+  <script src="./js/customers.js"></script>
+  <script src="./js/reports.js"></script>
+</body>
+</html>
